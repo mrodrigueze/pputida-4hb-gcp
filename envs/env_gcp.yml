@@ -1,0 +1,6 @@
+name: env_gcp
+channels:
+  - defaults
+dependencies:
+  - python=3.10
+prefix: C:\Users\Rodriguez\miniconda3\envs\env_gcp

@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Licencias y logs de solvers (NUNCA subir a GitHub)
+*.lic
+*.log
+cplex.log
