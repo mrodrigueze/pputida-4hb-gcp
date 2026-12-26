@@ -21,3 +21,17 @@ Entorno `env_gcp` (Python 3.10) con **IBM CPLEX 22.2** verificado sin límites s
 
 ### Decisión
 Se aprueba `data/raw/iJN1463.xml` sin ediciones. Siguiente paso: crear `src/media_and_controls.py` y el notebook de línea base de la Fase 2 (glicerol vs. glucosa).
+
+## Fase 2: Línea base y control de sustrato (Glicerol vs. Glucosa)
+
+### Configuración
+Se centralizó en `src/media_and_controls.py` un medio mínimo M9 aeróbico estricto (22 sales inorgánicas, cerrando los 9 compuestos orgánicos extra de BiGG) normalizado a `30.0 C-mmol/gDW/h`: **glicerol (`10.0 mmol/gDW/h`)** frente a **glucosa (`5.0 mmol/gDW/h`)**.
+
+### Resultados clave (`notebooks/02_baseline_glycerol_vs_glucose.ipynb`)
+* **Hermeticidad y `SK_PHAg_c`:** En M9 sin carbono, tanto biomasa como 4-HB resultaron `infeasible` (por demanda basal de `ATPM`) con `SK_PHAg_c = 0.0`. `PHAg_c` solo opera como andamio de polimerización/despolimerización de PHA y no inyecta carbono libre.
+* **Wild-Type (`pFBA`):** A igual entrada de carbono, el glicerol logra mayor crecimiento (`0.6018` vs. `0.4877 h^-1`, +23.4%) y libera 44.3% menos CO2 (`5.7661` vs. `10.3584 mmol/gDW/h`) gracias a su mayor grado de reducción. En ambos sustratos `EX_4hbz_e = 0.0` y `CHRPL = 0.0`.
+* **FVA (100% y 90% de `mu_max`):** Al 100%, `EX_4hbz_e` y `CHRPL` son estrictamente `[0.0, 0.0]` (ausencia total de acoplamiento). Al 90% en glicerol, `EX_4hbz_e` llega a `0.43603`, mientras `CHRPL` y `4HBHYOX` alcanzan simultáneamente `1.07264` (y `DHSKDH` `1.83588`), evidenciando que el 4-HB producido puede degradarse internamente si no se bloquean `PP_3537` (*pobA*) y `PP_2554` (*quiC*).
+* **Production Envelopes (`results/figures/fig01_wt_production_envelopes.png`):** El espacio factible del glicerol envuelve completamente al de la glucosa en flujo (`4.2580` vs. `3.4465 mmol/gDW/h`), rendimiento de carbono (`99.35%` vs. `80.42%`) y rendimiento másico (`0.6340` vs. `0.5246 g/g`), manteniendo el borde inferior en `0.0`.
+
+### Decisión
+`src/media_and_controls.py` queda validado sin modificar `SK_PHAg_c`. Siguiente paso: Fase 3 (reproducción *in silico* del *benchmark* experimental SDC de Bruinsma et al. y búsqueda MILP de cepas con `StrainDesign`).
