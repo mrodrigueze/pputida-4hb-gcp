@@ -1,0 +1,9 @@
+Diseño,Chasis_SDC,KOs_extra_k,Genes_nombre,Genes_PP_ID,glycerol_mu_max,glycerol_4hb_min_100%,glycerol_4hb_max_100%,glycerol_4hb_min_80%,glycerol_C_yield_min_%,glucose_mu_max,glucose_4hb_min_100%,glucose_4hb_max_100%,glucose_4hb_min_80%,glucose_C_yield_min_%
+Wild_Type,False,0,,,0.6018,0.0,-0.0,0.0,0.0,0.4877,0.0,-0.0,0.0,0.0
+SDC_Base,True,0,,,0.403,1.2355,1.2355,0.0,28.83,0.3286,1.0073,1.0073,0.0,23.5
+SDC_OPT_k1_1,True,1,murI,PP_0736,0.4021,1.2432,1.2432,0.0,29.01,0.3277,1.0134,1.0134,0.0,23.65
+SDC_OPT_k1_2,True,1,dppF,PP_0878,0.403,1.2357,1.2357,0.0,28.83,0.3285,1.0074,1.0074,0.0,23.51
+SDC_OPT_k1_3,True,1,dppD,PP_0879,0.403,1.2357,1.2357,0.0,28.83,0.3285,1.0074,1.0074,0.0,23.51
+SDC_OPT_k1_4,True,1,dppC,PP_0880,0.403,1.2357,1.2357,0.0,28.83,0.3285,1.0074,1.0074,0.0,23.51
+SDC_OPT_k1_5,True,1,dppB,PP_0881,0.403,1.2357,1.2357,0.0,28.83,0.3285,1.0074,1.0074,0.0,23.51
+SDC_OPT_k2_6,True,2,"folD-I, folD-II","PP_1945, PP_2265",0.3465,1.3075,1.3075,0.0,30.51,0.2869,1.0826,1.0826,0.0,25.26
