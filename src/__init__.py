@@ -1,0 +1,1 @@
+"""Módulos reproducibles para auditoría, diseño de cepas y análisis de robustez en GEMs."""

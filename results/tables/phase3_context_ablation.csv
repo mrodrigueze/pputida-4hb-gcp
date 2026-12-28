@@ -1,0 +1,21 @@
+Cepa,Escenario,mu_max (h^-1),q_4HB_min,q_4HB_max,Y_P/X (mmol/gDW),Acoplado
+D1_EDA_PYK,Contexto completo,0.4034,1.2366,1.2366,3.066,True
+D1_EDA_PYK,Reabrir CYSTL,0.5765,0.0,0.0,0.0,False
+D1_EDA_PYK,Reabrir CYSDS,0.5555,0.0,0.0,0.0,False
+D1_EDA_PYK,Reabrir OAADC,0.4034,1.2366,1.2366,3.066,True
+D1_EDA_PYK,Reabrir SERD_L,0.5765,0.0,0.0,0.0,False
+D1_EDA_PYK,Reabrir MCITL2,0.5358,0.0,0.0,0.0,False
+D1_EDA_PYK,Reabrir LDH_D,0.5271,0.0,0.0,0.0,False
+D1_EDA_PYK,Reabrir LDH_D2,0.5219,0.0,0.0,0.0,False
+D1_EDA_PYK,Reabrir ME2,0.5765,0.0,0.0,0.0,False
+D1_EDA_PYK,Sin restricciones de contexto,0.5765,0.0,0.0,0.0,False
+D2_EDD_PYK,Contexto completo,0.4034,1.2366,1.2366,3.066,True
+D2_EDD_PYK,Reabrir CYSTL,0.5765,0.0,0.0,0.0,False
+D2_EDD_PYK,Reabrir CYSDS,0.5555,0.0,0.0,0.0,False
+D2_EDD_PYK,Reabrir OAADC,0.5765,0.0,0.0,0.0,False
+D2_EDD_PYK,Reabrir SERD_L,0.5765,0.0,0.0,0.0,False
+D2_EDD_PYK,Reabrir MCITL2,0.5358,0.0,0.0,0.0,False
+D2_EDD_PYK,Reabrir LDH_D,0.5271,0.0,0.0,0.0,False
+D2_EDD_PYK,Reabrir LDH_D2,0.5219,0.0,0.0,0.0,False
+D2_EDD_PYK,Reabrir ME2,0.5765,0.0,0.0,0.0,False
+D2_EDD_PYK,Sin restricciones de contexto,0.5765,0.0,0.0,0.0,False

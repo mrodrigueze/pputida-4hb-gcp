@@ -1,30 +1,28 @@
 """
-Módulo de carga inmutable, estandarización numérica y definición de medios mínimos
+Carga inmutable, normalización numérica y definición de medios mínimos
 para modelos metabólicos a escala genómica (GEM) en COBRApy.
 
 Convenciones:
     - El archivo SBML en disco nunca se modifica; toda restricción se aplica en memoria.
-    - Los límites artificiales de flujo (±999999.0 en BiGG) se normalizan al estándar
-      COBRApy/CPLEX (±1000.0) para garantizar estabilidad numérica en problemas MILP.
+    - Las cotas artificiales (±999999.0 en BiGG) se normalizan al estándar
+      COBRApy/CPLEX (±1000.0) para asegurar condicionamiento numérico en MILP.
 """
 
 from __future__ import annotations
 
 import logging
 from pathlib import Path
-from typing import Dict, Optional, Tuple
+from typing import Callable, Dict, Optional, Tuple
 
 import cobra
 from cobra.flux_analysis import pfba
 
-# Silenciar mensajes informativos repetitivos al reasignar model.medium
+from src.config import BOUND_LIMIT, DEFAULT_MODEL_PATH, SOLVER_NAME
+
 logging.getLogger("cobra.medium.boundary_types").setLevel(logging.WARNING)
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MODEL_PATH = PROJECT_ROOT / "data" / "raw" / "iJN1463.xml"
-
 # Medio mineral mínimo M9 aerobio estricto (22 intercambios inorgánicos nativos de iJN1463,
-# excluyendo los 9 compuestos orgánicos/xenobióticos abiertos por defecto en BiGG).
+# excluyendo los 9 intercambios orgánicos/xenobióticos abiertos por defecto en BiGG).
 M9_INORGANIC_MEDIUM: Dict[str, float] = {
     "EX_ca2_e": 10.0,
     "EX_cl_e": 10.0,
@@ -50,28 +48,15 @@ M9_INORGANIC_MEDIUM: Dict[str, float] = {
     "EX_zn2_e": 10.0,
 }
 
-# Especificaciones moleculares de fuentes de carbono para comparaciones isocarbonadas
+# Especificaciones moleculares para comparaciones isocarbonadas
 SUBSTRATE_SPECS: Dict[str, Dict[str, object]] = {
     "glycerol": {"exchange": "EX_glyc_e", "carbons": 3, "mw": 92.09},
     "glucose": {"exchange": "EX_glc__D_e", "carbons": 6, "mw": 180.16},
 }
 
 
-def normalize_reaction_bounds(model: cobra.Model, bound_limit: float = 1000.0) -> int:
-    """Normaliza cotas artificiales (p. ej., ±999999.0) al intervalo [-bound_limit, bound_limit].
-
-    Parameters
-    ----------
-    model : cobra.Model
-        Modelo metabólico cargado en memoria.
-    bound_limit : float, default=1000.0
-        Cota absoluta máxima permitida para flujos no restringidos.
-
-    Returns
-    -------
-    int
-        Número total de cotas inferiores y superiores ajustadas.
-    """
+def normalize_reaction_bounds(model: cobra.Model, bound_limit: float = BOUND_LIMIT) -> int:
+    """Acota límites artificiales (p. ej., ±999999.0) al intervalo [-bound_limit, bound_limit]."""
     adjusted = 0
     for rxn in model.reactions:
         if rxn.lower_bound < -bound_limit:
@@ -85,28 +70,11 @@ def normalize_reaction_bounds(model: cobra.Model, bound_limit: float = 1000.0) -
 
 def load_gem(
     model_path: Path | str = DEFAULT_MODEL_PATH,
-    solver: str = "cplex",
+    solver: str = SOLVER_NAME,
     normalize_bounds: bool = True,
-    bound_limit: float = 1000.0,
+    bound_limit: float = BOUND_LIMIT,
 ) -> cobra.Model:
-    """Carga un modelo SBML en modo solo lectura con solver y normalización opcional.
-
-    Parameters
-    ----------
-    model_path : Path or str
-        Ruta al archivo SBML (.xml).
-    solver : str, default="cplex"
-        Interfaz de solver compatible con optlang ('cplex', 'gurobi', 'glpk', 'scipy').
-    normalize_bounds : bool, default=True
-        Si True, acota límites artificiales a ±bound_limit.
-    bound_limit : float, default=1000.0
-        Límite de estandarización numérica.
-
-    Returns
-    -------
-    cobra.Model
-        Instancia del modelo lista para simulación.
-    """
+    """Carga un modelo SBML en memoria con solver configurado y normalización opcional."""
     model = cobra.io.read_sbml_model(str(model_path))
     model.solver = solver
     if normalize_bounds:
@@ -114,8 +82,8 @@ def load_gem(
     return model
 
 
-def load_ijn1463(solver: str = "cplex", normalize_bounds: bool = True) -> cobra.Model:
-    """Atajo reproducible para cargar Pseudomonas putida KT2440 (iJN1463)."""
+def load_ijn1463(solver: str = SOLVER_NAME, normalize_bounds: bool = True) -> cobra.Model:
+    """Carga reproducible de Pseudomonas putida KT2440 (iJN1463)."""
     return load_gem(
         model_path=DEFAULT_MODEL_PATH,
         solver=solver,
@@ -130,31 +98,11 @@ def set_m9_medium(
     o2_uptake: float = 100.0,
     base_medium: Optional[Dict[str, float]] = None,
 ) -> Dict[str, float]:
-    """Configura un medio mínimo M9 estricto y una fuente de carbono isocarbonada.
-
-    Parameters
-    ----------
-    model : cobra.Model
-        Modelo objetivo sobre el que se aplica el medio.
-    substrate : str or None, default="glycerol"
-        Clave de SUBSTRATE_SPECS ('glycerol', 'glucose') o None para control sin carbono.
-    c_mmol_uptake : float, default=30.0
-        Tasa máxima de entrada de carbono en C-mmol gDW^-1 h^-1.
-    o2_uptake : float, default=100.0
-        Límite máximo de consumo de O2 en mmol gDW^-1 h^-1.
-    base_medium : dict, optional
-        Diccionario alternativo de intercambios inorgánicos (por defecto M9_INORGANIC_MEDIUM).
-
-    Returns
-    -------
-    dict
-        Diccionario final asignado a model.medium.
-    """
+    """Configura medio mínimo M9 estricto y una fuente de carbono isocarbonada."""
     inorganic = dict(base_medium if base_medium is not None else M9_INORGANIC_MEDIUM)
     if "EX_o2_e" in inorganic:
         inorganic["EX_o2_e"] = float(o2_uptake)
 
-    # Conservar únicamente reacciones de intercambio presentes en el modelo (portabilidad)
     medium = {rxn_id: val for rxn_id, val in inorganic.items() if rxn_id in model.reactions}
 
     if substrate is not None:
@@ -166,7 +114,7 @@ def set_m9_medium(
         ex_id = str(spec["exchange"])
         carbons = int(spec["carbons"])
         if ex_id not in model.reactions:
-            raise KeyError(f"La reacción de intercambio '{ex_id}' no existe en el modelo {model.id}.")
+            raise KeyError(f"Reacción de intercambio '{ex_id}' ausente en '{model.id}'.")
         medium[ex_id] = float(c_mmol_uptake) / carbons
 
     model.medium = medium
@@ -179,9 +127,9 @@ def test_energy_generating_cycles(
 ) -> Tuple[Tuple[str, float], Tuple[str, float]]:
     """Evalúa ausencia de ciclos generadores de energía (EGCs; Fritzemeier et al., 2017).
 
-    Comprueba el flujo máximo de mantenimiento energético (ATPM) bajo:
-      - Prueba A: todos los intercambios cerrados y entrada por sinks bloqueada.
-      - Prueba B: únicamente H2O y O2 disponibles sin fuente de carbono ni donadores orgánicos.
+    Retorna los resultados (estado, ATPM_max) bajo:
+      - Prueba A: sistema completamente cerrado (sin intercambios ni entrada por sinks).
+      - Prueba B: solo H2O y O2 abiertos (descarta generación espuria vía respiración).
     """
     with model as m:
         m.medium = {}
@@ -189,16 +137,13 @@ def test_energy_generating_cycles(
             rxn.lower_bound = 0.0
 
         atpm = m.reactions.get_by_id(atpm_rxn_id)
-        atpm.bounds = (0.0, 1000.0)
+        atpm.bounds = (0.0, BOUND_LIMIT)
         m.objective = atpm_rxn_id
 
         sol_closed = m.optimize()
         res_a = (sol_closed.status, float(sol_closed.objective_value or 0.0))
 
-        open_inorg = {
-            rid: 1000.0 for rid in ("EX_h2o_e", "EX_o2_e") if rid in m.reactions
-        }
-        m.medium = open_inorg
+        m.medium = {rid: BOUND_LIMIT for rid in ("EX_h2o_e", "EX_o2_e") if rid in m.reactions}
         sol_h2o_o2 = m.optimize()
         res_b = (sol_h2o_o2.status, float(sol_h2o_o2.objective_value or 0.0))
 
@@ -209,11 +154,11 @@ def evaluate_baseline_bounds_invariance(
     model_path: Path | str,
     biomass_rxn: str,
     product_rxn: str,
-    medium_fn,
-    solver: str = "cplex",
-    bound_limit: float = 1000.0,
+    medium_fn: Callable[[cobra.Model], object],
+    solver: str = SOLVER_NAME,
+    bound_limit: float = BOUND_LIMIT,
 ) -> Tuple[Dict[str, float], Dict[str, float], int]:
-    """Compara el fenotipo Wild-Type antes y después de normalizar cotas artificiales."""
+    """Verifica invarianza del fenotipo Wild-Type antes y después de normalizar cotas."""
     m = load_gem(model_path=model_path, solver=solver, normalize_bounds=False)
     medium_fn(m)
     m.objective = biomass_rxn

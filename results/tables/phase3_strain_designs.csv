@@ -1,7 +1,7 @@
-Diseno,Sustrato,k_genes_total,Rxns_MILP,Genes_KO,Rxns_inactivadas_GPR,Estado,mu_max (h^-1),4hb_min_100%,4hb_max_100%,4hb_min_80%,C_yield (%),Y_P/X (mmol/gDW),Subproductos,CHRPL
-WT_Contexto,glycerol,0,Ninguna,Ninguno,Ninguna,Viable,0.6018,0.0,0.0,0.0,0.0,0.0,Ninguno,0.0
-WT_Contexto,glucose,0,Ninguna,Ninguno,Ninguna,Viable,0.4877,0.0,0.0,0.0,0.0,0.0,Ninguno,0.0
-D1_EDA_PYK,glycerol,4,"EDA, PYK","PP_1024(eda), PP_1362(pykA), PP_3537(pobA), PP_4301(pyk)","4HBHYOX, AGPOP, EDA, OAADC, PYK",Viable,0.4034,1.2366,1.2366,0.0,28.85,3.066,Ninguno,1.2366
-D1_EDA_PYK,glucose,4,"EDA, PYK","PP_1024(eda), PP_1362(pykA), PP_3537(pobA), PP_4301(pyk)","4HBHYOX, AGPOP, EDA, OAADC, PYK",Viable,0.329,1.0087,1.0087,0.0,23.54,3.066,Ninguno,1.0087
-D2_EDD_PYK,glycerol,4,"EDD, PYK","PP_1010(edd), PP_1362(pykA), PP_3537(pobA), PP_4301(pyk)","4HBHYOX, AGPOP, EDD, PYK",Viable,0.4034,1.2366,1.2366,0.0,28.85,3.066,Ninguno,1.2366
-D2_EDD_PYK,glucose,4,"EDD, PYK","PP_1010(edd), PP_1362(pykA), PP_3537(pobA), PP_4301(pyk)","4HBHYOX, AGPOP, EDD, PYK",Viable,0.329,1.0087,1.0087,0.0,23.54,3.066,Ninguno,1.0087
+Diseno,Sustrato,k_genes_total,Rxns_MILP,Genes_KO,Rxns_inactivadas_GPR,Estado,mu_max (h^-1),4hb_min_100%,4hb_max_100%,4hb_min_80%,C_yield (%),Y_P/X (mmol/gDW),Subproductos,CHRPL,Umbral_wGCP (h^-1),Umbral_wGCP (% mu_max)
+WT_Contexto,glycerol,0,Ninguna,Ninguno,Ninguna,Viable,0.6018,0.0,0.0,0.0,0.0,0.0,Ninguno,0.0,N/A,N/A
+WT_Contexto,glucose,0,Ninguna,Ninguno,Ninguna,Viable,0.4877,0.0,0.0,0.0,0.0,0.0,Ninguno,0.0,N/A,N/A
+D1_EDA_PYK,glycerol,4,"EDA, PYK","PP_1024(eda), PP_1362(pykA), PP_3537(pobA), PP_4301(pyk)","4HBHYOX, AGPOP, EDA, OAADC, PYK",Viable,0.4034,1.2366,1.2366,0.0,28.85,3.066,Ninguno,1.2366,0.369,91.48
+D1_EDA_PYK,glucose,4,"EDA, PYK","PP_1024(eda), PP_1362(pykA), PP_3537(pobA), PP_4301(pyk)","4HBHYOX, AGPOP, EDA, OAADC, PYK",Viable,0.329,1.0087,1.0087,0.0,23.54,3.066,Ninguno,1.0087,0.3053,92.8
+D2_EDD_PYK,glycerol,4,"EDD, PYK","PP_1010(edd), PP_1362(pykA), PP_3537(pobA), PP_4301(pyk)","4HBHYOX, AGPOP, EDD, PYK",Viable,0.4034,1.2366,1.2366,0.0,28.85,3.066,Ninguno,1.2366,0.369,91.48
+D2_EDD_PYK,glucose,4,"EDD, PYK","PP_1010(edd), PP_1362(pykA), PP_3537(pobA), PP_4301(pyk)","4HBHYOX, AGPOP, EDD, PYK",Viable,0.329,1.0087,1.0087,0.0,23.54,3.066,Ninguno,1.0087,0.3053,92.8
